@@ -98,7 +98,7 @@ const products = [
         category: "LPG & Automation",
         description:
             "Specialised LPG bottling equipment and automation solutions. Share your plant and process requirements for a technical discussion.",
-        image: null
+        image: "lpgandautomation.jpeg"
     }
 
 ];
