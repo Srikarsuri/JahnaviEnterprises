@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#242829">
+
+    <meta name="description"
+          content="Explore Jahnavi Enterprises' precision engineering, industrial fabrication, electrical panel, machine component and industrial equipment catalogue.">
+
+    <title>Jahnavi Industrial Store | Products & Engineering Solutions</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- SHOP STYLES -->
+    <link rel="stylesheet" href="shop.css">
+
+    <!-- SHOP JAVASCRIPT -->
+    <script src="shop.js" defer></script>
+</head>
+
+<body class="store-body">
+
+    <!-- TOP STRIP -->
+    <div class="store-topline">
+        ENGINEERING • MANUFACTURING • INDUSTRIAL SOLUTIONS
+        <span>MADE IN INDIA</span>
+    </div>
+
+
+    <!-- SHOP HEADER -->
+    <header class="store-header">
+
+        <div class="store-header-inner">
+
+            <a href="../index.html" class="store-brand">
+                <img src="../jahnavi-logo-transparent.png"
+                     alt="Jahnavi Enterprises logo">
+
+                <span>
+                    JAHNAVI
+                    <b>ENTERPRISES</b>
+                </span>
+            </a>
+
+            <nav class="store-nav" aria-label="Shop navigation">
+                <a href="../index.html">Main website</a>
+                <a href="#catalogue" class="store-nav-active">Shop</a>
+
+                <button class="store-cart-button"
+                        id="open-cart"
+                        type="button"
+                        aria-label="Open enquiry basket"
+                        aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 8.5h18l-1.4 12H4.4L3 8.5Z"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M8 9V6a4 4 0 0 1 8 0v3"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <span>Enquiry basket</span>
+                    <b id="cart-count">0</b>
+                </button>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- SHOP HERO -->
+        <section class="store-hero">
+
+            <div class="store-hero-inner">
+
+                <div class="store-hero-copy">
+
+                    <span class="store-eyebrow">
+                        JAHNAVI ENTERPRISES / INDUSTRIAL STORE
+                    </span>
+
+                    <h1>
+                        Engineering products.
+                        <em>Built around your requirement.</em>
+                    </h1>
+
+                    <p>
+                        Explore our range of precision components,
+                        fabrication solutions, electrical panels and
+                        industrial equipment. Every requirement starts
+                        with the right engineering conversation.
+                    </p>
+
+                    <div class="store-hero-actions">
+
+                        <a href="#catalogue" class="store-primary-button">
+                            Explore catalogue
+                            <span>↘</span>
+                        </a>
+
+                        <a href="https://wa.me/919609609020"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="store-secondary-link">
+                            Talk to our team
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="store-hero-panel">
+
+                    <span class="store-panel-index">JE / STORE</span>
+
+                    <div class="store-panel-mark">JE</div>
+
+                    <p>
+                        Industrial solutions,
+                        <strong>engineered with precision.</strong>
+                    </p>
+
+                    <span class="store-panel-footer">
+                        HYDERABAD, INDIA
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="store-hero-bottom">
+                <span>PRECISION ENGINEERING</span>
+                <span>INDUSTRIAL FABRICATION</span>
+                <span>CUSTOM MANUFACTURING</span>
+            </div>
+
+        </section>
+
+
+        <!-- SHOP BENEFITS -->
+        <section class="store-benefits">
+
+            <div>
+                <span>01</span>
+                <strong>Made to requirement</strong>
+                <small>Product specifications tailored to your needs.</small>
+            </div>
+
+            <div>
+                <span>02</span>
+                <strong>Engineering support</strong>
+                <small>Discuss drawings, dimensions and applications.</small>
+            </div>
+
+            <div>
+                <span>03</span>
+                <strong>Direct enquiries</strong>
+                <small>Connect directly with the Jahnavi team.</small>
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT CATALOGUE -->
+        <section class="store-catalogue" id="catalogue">
+
+            <div class="store-section-heading">
+
+                <div>
+                    <span class="store-eyebrow">PRODUCT RANGE / 01</span>
+
+                    <h2>
+                        Explore the
+                        <em>catalogue.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Browse our sample product listings. Select the products
+                    you are interested in and send your requirements to our team.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH AND SORT -->
+            <div class="store-toolbar">
+
+                <label class="store-search">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"
+                                stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m16 16 5 5"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <input id="product-search"
+                           type="search"
+                           placeholder="Search products, components or equipment..."
+                           autocomplete="off">
+                </label>
+
+
+                <label class="store-sort-label">
+                    <span>Sort by</span>
+
+                    <select id="product-sort">
+                        <option value="featured">Featured</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                    </select>
+                </label>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="store-filters" id="category-filters">
+
+                <button type="button"
+                        class="store-filter active"
+                        data-category="all">
+                    All products
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Precision Engineering">
+                    Precision engineering
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Industrial Fabrication">
+                    Industrial fabrication
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Electrical Panels">
+                    Electrical panels
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Machine Components">
+                    Machine components
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Custom Parts">
+                    Custom parts
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Laser Cutting">
+                    Laser cutting
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Laundry Equipment">
+                    Laundry equipment
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Heavy Fabrication">
+                    Heavy fabrication
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="LPG & Automation">
+                    LPG & automation
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT COUNT -->
+            <div class="store-results-line">
+                <span id="product-count">Showing products</span>
+                <span>CATALOGUE LISTINGS</span>
+            </div>
+
+
+            <!-- PRODUCTS ARE RENDERED BY shop.js -->
+            <div class="store-product-grid" id="product-grid"></div>
+
+
+            <div class="store-no-results" id="no-results" hidden>
+                <h3>No matching products found.</h3>
+                <p>Try another search or select a different category.</p>
+            </div>
+
+        </section>
+
+
+        <!-- SPECIALIST ENQUIRY -->
+        <section class="store-specialist">
+
+            <div>
+                <span class="store-eyebrow">SPECIALIST ENGINEERING</span>
+
+                <h2>
+                    Need something
+                    <em>custom-built?</em>
+                </h2>
+
+                <p>
+                    For LPG bottling equipment, automation products,
+                    custom assemblies and specialised industrial
+                    requirements, speak directly with our engineering team.
+                </p>
+            </div>
+
+            <a href="https://wa.me/919609609020?text=Hello%20Jahnavi%20Enterprises%2C%20I%20have%20a%20specialist%20engineering%20requirement."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="store-primary-button">
+                Discuss a custom requirement
+                <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- SHOP FOOTER -->
+    <footer class="store-footer">
+
+        <div class="store-footer-main">
+
+            <a href="../index.html" class="store-brand store-footer-brand">
+
+                <img src="../jahnavi-logo-transparent.png"
+                     alt="Jahnavi Enterprises logo">
+
+                <span>
+                    JAHNAVI
+                    <b>ENTERPRISES</b>
+                </span>
+
+            </a>
+
+            <p>
+                Where engineering meets innovation.
+                Precision engineering and industrial manufacturing solutions.
+            </p>
+
+            <a href="../index.html" class="store-footer-link">
+                Visit main website ↗
+            </a>
+
+        </div>
+
+        <div class="store-footer-bottom">
+            <span>© <span id="store-year"></span> Jahnavi Enterprises</span>
+            <span>ENGINEERED WITH PRECISION</span>
+        </div>
+
+    </footer>
+
+
+    <!-- CART BACKDROP -->
+    <button class="store-cart-backdrop"
+            id="cart-backdrop"
+            type="button"
+            aria-label="Close enquiry basket"
+            hidden>
+    </button>
+
+
+    <!-- ENQUIRY BASKET DRAWER -->
+    <aside class="store-cart-drawer"
+          id="cart-drawer"
+          aria-label="Your enquiry basket"
+          aria-hidden="true"
+          hidden>
+
+        <div class="store-cart-header">
+
+            <div>
+                <span class="store-eyebrow">YOUR SELECTION</span>
+                <h2>Enquiry basket</h2>
+            </div>
+
+            <button type="button"
+                    class="store-cart-close"
+                    id="close-cart"
+                    aria-label="Close basket">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="store-cart-items" id="cart-items">
+
+            <div class="store-cart-empty">
+                <span class="store-empty-icon">＋</span>
+                <h3>Your basket is empty.</h3>
+                <p>Add products from the catalogue to start an enquiry.</p>
+            </div>
+
+        </div>
+
+
+        <form class="store-quote-form" id="quote-form">
+
+            <div class="store-cart-form-heading">
+                <span class="store-eyebrow">ENQUIRY DETAILS</span>
+                <h3>Where can we reach you?</h3>
+            </div>
+
+            <label>
+                Full name
+                <input type="text"
+                       name="customerName"
+                       placeholder="Your name"
+                       required>
+            </label>
+
+            <label>
+                Company name
+                <input type="text"
+                       name="companyName"
+                       placeholder="Company (optional)">
+            </label>
+
+            <label>
+                Phone number
+                <input type="tel"
+                       name="customerPhone"
+                       placeholder="+91"
+                       required>
+            </label>
+
+            <label>
+                Email address
+                <input type="email"
+                       name="customerEmail"
+                       placeholder="you@company.com">
+            </label>
+
+            <label>
+                Location
+                <input type="text"
+                       name="customerLocation"
+                       placeholder="City / State">
+            </label>
+
+            <label>
+                Additional requirements
+                <textarea name="customerNotes"
+                          rows="3"
+                          placeholder="Dimensions, material, quantity, drawings or other details..."></textarea>
+            </label>
+
+            <button type="submit"
+                    class="store-primary-button store-quote-submit"
+                    id="send-quote">
+                Send enquiry on WhatsApp
+                <span>↗</span>
+            </button>
+
+            <p class="store-quote-note">
+                This is a quotation request, not a payment.
+                Our team will confirm pricing and availability.
+            </p>
+
+        </form>
+
+    </aside>
+
+</body>
+</html>
