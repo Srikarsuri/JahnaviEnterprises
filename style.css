@@ -9499,3 +9499,190 @@ canvas {
 .whatsapp-online-dot {
     display: none !important;
 }
+
+/* =====================================================
+   CONTACT SECTION — BALANCED VERTICAL SPACING
+   Desktop only. Keeps existing colours and design.
+   ===================================================== */
+
+@media (min-width: 901px) {
+
+    /* Make both contact columns equal in height */
+
+    .contact-layout {
+        align-items: stretch;
+    }
+
+    /* Let the left content fill the available height */
+
+    .contact-copy {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 100%;
+    }
+
+    /* Keep a comfortable gap after the introduction */
+
+    .contact-copy > p {
+        margin-bottom: 32px;
+    }
+
+    /* Spread Visit, Call, Email and Online vertically */
+
+    .contact-details {
+        flex: 1 1 auto;
+        align-content: space-between;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 45px;
+        margin-top: 32px;
+    }
+
+    .contact-details > div {
+        min-height: 85px;
+    }
+
+    /* Keep the form aligned with the left column */
+
+    .contact-section .enquiry-form {
+        align-self: stretch;
+    }
+
+    /* Reduce unnecessary space before the footer */
+
+    .contact-section {
+        padding-bottom: 50px !important;
+    }
+
+}
+
+/* ==========================================
+   FOOTER — CENTERED TAGLINE & CIRCULAR TOP BUTTON
+   ========================================== */
+
+.footer-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Centre the tagline independently of the logo and button */
+
+.footer-main > p {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: max-content;
+    max-width: 42%;
+    text-align: center;
+}
+
+/* Back to top control */
+
+.back-top {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #B85B32;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    transition: opacity .3s ease;
+}
+
+.back-top-label {
+    transition: letter-spacing .3s ease;
+}
+
+/* Circular arrow */
+
+.back-top-circle {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #B85B32;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    color: #B85B32;
+    background: transparent;
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Interactive hover */
+
+.back-top:hover .back-top-circle {
+    background: #B85B32;
+    color: #F2F0E9;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(184, 91, 50, .22);
+}
+
+.back-top:hover .back-top-label {
+    letter-spacing: .2em;
+}
+
+.back-top:focus-visible {
+    outline: 2px solid #B85B32;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+/* Keep footer layout comfortable on smaller screens */
+
+@media (max-width: 900px) {
+
+    .footer-main {
+        flex-wrap: wrap;
+        row-gap: 18px;
+    }
+
+    .footer-main > p {
+        position: static;
+        transform: none;
+        order: 3;
+        width: 100%;
+        max-width: none;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .back-top {
+        margin-left: auto;
+    }
+}
+/* FOOTER TEXT SIZE ADJUSTMENTS */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+}
+
+/* Centre tagline */
+.footer-main > p {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+/* Back to top label */
+.back-top {
+    font-size: 11px !important;
+    letter-spacing: .15em;
+}
+
+/* Keep the circular arrow unchanged */
+.back-top-circle {
+    font-size: 23px;
+}
