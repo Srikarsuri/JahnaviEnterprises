@@ -9686,3 +9686,1658 @@ html {
 .back-top-circle {
     font-size: 23px;
 }
+
+/* =====================================================
+   SCROLL PERFORMANCE FIX
+   Keep the design; remove heavy 3D scroll effects.
+   ===================================================== */
+
+/* Prevent programmed smooth scrolling from feeling slow */
+html {
+    scroll-behavior: auto !important;
+}
+
+/* Replace 3D section movement with a simple fade */
+
+.scroll-panel,
+.scroll-panel.scroll-in {
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    will-change: auto !important;
+
+    transition: opacity .3s ease !important;
+}
+
+.scroll-panel {
+    opacity: 0;
+}
+
+.scroll-panel.scroll-in {
+    opacity: 1;
+}
+
+/* Remove the extra 3D transitions on introduction sections */
+
+.intro-strip.scroll-panel,
+.proof-band.scroll-panel {
+    transform: none !important;
+    transition: opacity .3s ease !important;
+}
+
+.intro-strip.scroll-panel.scroll-in,
+.proof-band.scroll-panel.scroll-in {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Remove staggered movement from the statistics cards */
+
+.proof-band.scroll-panel .proof-grid > div,
+.proof-band.scroll-panel.scroll-in .proof-grid > div {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-panel,
+    .scroll-panel.scroll-in,
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* =====================================================
+   MOBILE FIX — TIME & QUALITY PROMISE CARDS
+   Prevent text from collapsing into narrow columns.
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .commitment-section .promise-stack {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .commitment-section .promise-card {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto !important;
+
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        padding: 68px 22px 28px !important;
+        gap: 0 !important;
+    }
+
+    /* Number stays at the upper-left corner */
+
+    .commitment-section .promise-card > .promise-index {
+        position: absolute;
+        top: 23px;
+        left: 22px;
+        width: auto;
+    }
+
+    /* Arrow stays at the upper-right corner */
+
+    .commitment-section .promise-card > .promise-symbol {
+        position: absolute;
+        top: 17px;
+        right: 20px;
+
+        grid-column: auto;
+        grid-row: auto;
+
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Give the text its full available width */
+
+    .commitment-section .promise-card > div {
+        grid-column: 1;
+        grid-row: 1;
+
+        display: block;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .commitment-section .promise-tag {
+        display: block;
+        width: 100%;
+        padding-right: 38px;
+        margin: 0 0 15px;
+        box-sizing: border-box;
+    }
+
+    .commitment-section .promise-card h3 {
+        width: 100%;
+        max-width: none;
+
+        font-size: clamp(22px, 6vw, 27px) !important;
+        line-height: 1.25 !important;
+
+        white-space: normal !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .commitment-section .promise-card p {
+        width: 100%;
+        max-width: none;
+
+        font-size: 13px !important;
+        line-height: 1.75 !important;
+
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        word-break: normal !important;
+    }
+}
+
+/* ============================================================
+   JAHNAVI ENTERPRISES — MASTER MOBILE RESPONSIVE SYSTEM
+   Mobile screens only | Maximum width: 650px
+   Preserves the existing brand colours and design language.
+   ============================================================ */
+
+@media screen and (max-width: 650px) {
+
+    /* --------------------------------------------------------
+       01. GLOBAL MOBILE FOUNDATION
+       -------------------------------------------------------- */
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        min-width: 320px;
+        overflow-x: hidden !important;
+        scroll-behavior: auto !important;
+    }
+
+    body {
+        font-size: 14px;
+        line-height: 1.65;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    img,
+    video,
+    svg,
+    canvas {
+        max-width: 100%;
+    }
+
+    img {
+        height: auto;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-family: inherit;
+    }
+
+    .container,
+    .nav-wrap {
+        width: calc(100% - 36px) !important;
+        max-width: 100% !important;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Prevent grid and flex children from forcing overflow */
+
+    .container > *,
+    .nav-wrap > *,
+    .section-top > *,
+    .contact-layout > *,
+    .commitment-layout > * {
+        min-width: 0;
+    }
+
+
+    /* --------------------------------------------------------
+       02. HEADER AND NAVIGATION
+       -------------------------------------------------------- */
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 72px;
+        overflow: visible;
+    }
+
+    .nav-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        height: 72px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 105px);
+    }
+
+    .brand img {
+        display: block;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        object-fit: contain;
+    }
+
+    .brand-name {
+        min-width: 0;
+        font-size: 10px;
+        line-height: 1.35;
+        letter-spacing: .10em;
+        white-space: nowrap;
+    }
+
+    .brand-name b {
+        display: block;
+    }
+
+    /* Mobile shop icon */
+
+    .mobile-shop-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        margin-left: auto;
+        margin-right: 5px;
+        border-radius: 50%;
+        text-decoration: none;
+    }
+
+    .mobile-shop-link svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    /* Mobile menu button */
+
+    .menu-toggle {
+        display: flex;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 8px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle i {
+        display: block;
+        width: 25px;
+        height: 2px;
+        margin: 0;
+        border-radius: 2px;
+        background: #25292B;
+    }
+
+    /* Dropdown navigation */
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+
+        width: 100%;
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+
+        margin: 0;
+        padding: 20px 22px 25px;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        background: #F2F0E9;
+        border-bottom: 1px solid rgba(37,41,43,.18);
+        box-shadow: 0 14px 28px rgba(0,0,0,.10);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(37,41,43,.10);
+        white-space: normal;
+    }
+
+    .main-nav .shop-nav-link {
+        margin: 0;
+        padding: 12px 0;
+        border-left: 0;
+    }
+
+    .nav-cta {
+        display: none !important;
+    }
+
+
+    /* --------------------------------------------------------
+       03. HERO SECTION
+       -------------------------------------------------------- */
+
+    .hero {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 700px;
+        overflow: hidden;
+    }
+
+    .hero-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        width: calc(100% - 36px) !important;
+        min-height: 700px;
+        height: auto;
+
+        padding: 85px 0 95px !important;
+    }
+
+    .hero-copy {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hero .kicker {
+        font-size: 10px;
+        line-height: 1.5;
+        letter-spacing: .15em;
+    }
+
+    .hero h1 {
+        width: 100%;
+        max-width: 100%;
+        margin: 22px 0;
+        font-size: clamp(44px, 12.2vw, 58px) !important;
+        line-height: 1.02;
+        letter-spacing: -.065em;
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .hero h1 em {
+        display: inline;
+        padding-right: .08em;
+    }
+
+    .hero-lede {
+        width: 100%;
+        max-width: 100%;
+        margin: 20px 0 25px;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .hero-actions {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    .hero-actions .button,
+    .hero-actions .button-copper,
+    .hero-actions .light-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-width: 0;
+        min-height: 60px;
+        padding: 0 20px;
+        font-size: 13px;
+    }
+
+    .hero-note {
+        display: none !important;
+    }
+
+    .hero-bottom {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 17px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 8px;
+        letter-spacing: .12em;
+    }
+
+    .make-in-india-mark {
+        top: 15px;
+        right: 16px;
+        width: 72px;
+        max-width: 22vw;
+    }
+
+
+    /* --------------------------------------------------------
+       04. INTRODUCTION AND STATISTICS
+       -------------------------------------------------------- */
+
+    .intro-strip {
+        position: relative;
+        padding: 42px 0 !important;
+        margin-top: -15px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .intro-label,
+    .intro-aside {
+        grid-column: auto;
+        max-width: 100%;
+    }
+
+    .intro-statement {
+        font-size: clamp(29px, 8vw, 36px);
+        line-height: 1.2;
+        letter-spacing: -.045em;
+    }
+
+    .intro-aside {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .proof-band {
+        padding: 15px 0 30px;
+    }
+
+    .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .proof-grid > div {
+        min-width: 0;
+        min-height: 125px;
+        padding: 20px 12px !important;
+        text-align: center;
+    }
+
+    .proof-grid > div:nth-child(odd) {
+        border-right: 1px solid rgba(37,41,43,.14);
+    }
+
+    .proof-grid > div:nth-child(even) {
+        border-right: 0;
+    }
+
+    .proof-grid > div:nth-child(1),
+    .proof-grid > div:nth-child(2) {
+        border-bottom: 1px solid rgba(37,41,43,.14);
+    }
+
+
+    /* --------------------------------------------------------
+       05. COMMON SECTION HEADINGS AND SPACING
+       -------------------------------------------------------- */
+
+    .section,
+    .company-foundation,
+    .solutions-section,
+    .manufacturing-section,
+    .process-section,
+    .industries-section,
+    .research-hse-section,
+    .expertise-section,
+    .why-choose-section,
+    .strength-section,
+    .client-commitment-section,
+    .future-section,
+    .about-section,
+    .certifications-section {
+        padding-top: 46px !important;
+        padding-bottom: 48px !important;
+    }
+
+    .section-top {
+        display: block;
+        margin-bottom: 28px !important;
+    }
+
+    .section-top h2,
+    .company-foundation .section-top h2,
+    .expertise-layout h2,
+    .future-layout h2,
+    .contact-copy h2 {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(38px, 10.3vw, 52px) !important;
+        line-height: 1.04;
+        letter-spacing: -.055em;
+        overflow-wrap: normal;
+    }
+
+    .section-top .kicker,
+    .kicker,
+    .journey-heading > span {
+        font-size: 10px;
+        line-height: 1.5;
+        letter-spacing: .15em;
+    }
+
+    .section-intro,
+    .section-top > p {
+        max-width: 100%;
+        margin-top: 18px;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+
+    /* --------------------------------------------------------
+       06. COMPANY FOUNDATION AND JOURNEY
+       -------------------------------------------------------- */
+
+    .company-foundation .foundation-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .foundation-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 25px 22px !important;
+    }
+
+    .foundation-card h3 {
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    .foundation-card p,
+    .foundation-card li {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .value-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .value-tags span {
+        max-width: 100%;
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+
+    .journey-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 38px !important;
+    }
+
+    .journey-heading p {
+        font-size: 12px;
+    }
+
+    .journey-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding-top: 12px;
+    }
+
+    .journey-item {
+        display: grid;
+        grid-template-columns: 85px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        min-height: 0;
+        padding: 18px;
+    }
+
+    .journey-item h3 {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+
+    /* --------------------------------------------------------
+       07. PRODUCTS AND SOLUTIONS
+       -------------------------------------------------------- */
+
+    .solutions-section .section-top {
+        margin-bottom: 27px !important;
+    }
+
+    .solution-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px;
+    }
+
+    .solution-card,
+    .solution-feature,
+    .solution-wide {
+        display: flex;
+        flex-direction: column;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+    }
+
+    .solution-photo,
+    .solution-feature .solution-photo,
+    .solution-wide .solution-photo {
+        display: block;
+        width: 100%;
+        height: 210px !important;
+        min-height: 210px !important;
+        flex: 0 0 210px;
+        overflow: hidden;
+    }
+
+    .solution-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .solution-body {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding: 22px !important;
+    }
+
+    .solution-body h3 {
+        min-height: 0;
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    .solution-body p {
+        min-height: 0;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .solution-body .arrow-link {
+        margin-top: 15px;
+        font-size: 12px;
+    }
+
+    .solution-card:hover {
+        transform: none !important;
+    }
+
+
+    /* --------------------------------------------------------
+       08. TIME AND QUALITY PROMISE CARDS
+       Fixes narrow text columns and one-word wrapping.
+       -------------------------------------------------------- */
+
+    .commitment-section {
+        margin-top: -12px !important;
+        padding: 58px 0 55px !important;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .commitment-section .commitment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 30px !important;
+        align-items: start;
+    }
+
+    .commitment-section .commitment-heading {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .commitment-section .commitment-heading h2 {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(42px, 11vw, 55px) !important;
+        line-height: 1.03;
+    }
+
+    .commitment-section .commitment-heading p {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .commitment-section .promise-stack {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        gap: 15px;
+        perspective: none;
+    }
+
+    .commitment-section .promise-card {
+        position: relative;
+        display: block !important;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+
+        padding: 68px 22px 27px !important;
+        overflow: hidden;
+
+        border-radius: 13px !important;
+        transform: none !important;
+        transform-style: flat;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    /* Pin number to top-left */
+
+    .commitment-section .promise-card > .promise-index {
+        position: absolute !important;
+        top: 22px;
+        left: 22px;
+        width: auto;
+        padding: 0;
+        font-size: 17px !important;
+    }
+
+    /* Pin arrow to top-right */
+
+    .commitment-section .promise-card > .promise-symbol {
+        position: absolute !important;
+        top: 17px;
+        right: 19px;
+
+        display: grid;
+        place-items: center;
+
+        width: 35px;
+        height: 35px;
+
+        font-size: 17px;
+    }
+
+    /* Main content always receives the full card width */
+
+    .commitment-section .promise-card > div {
+        display: block !important;
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .commitment-section .promise-tag {
+        display: block;
+        width: 100%;
+        margin: 0 0 14px;
+        padding-right: 40px;
+        font-size: 10px !important;
+        line-height: 1.5;
+    }
+
+    .commitment-section .promise-card h3 {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 12px;
+
+        font-size: clamp(22px, 6vw, 27px) !important;
+        line-height: 1.25 !important;
+
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+    }
+
+    .commitment-section .promise-card p {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+
+        font-size: 13px !important;
+        line-height: 1.75 !important;
+
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word;
+    }
+
+    .commitment-section .promise-card ul {
+        display: none !important;
+    }
+
+    .commitment-section .promise-card:hover {
+        transform: none !important;
+    }
+
+
+    /* --------------------------------------------------------
+       09. MANUFACTURING AND MACHINES
+       -------------------------------------------------------- */
+
+    .manufacturing-section {
+        overflow: hidden;
+    }
+
+    .manufacturing-visual {
+        position: relative;
+        width: 100%;
+        height: 330px !important;
+        min-height: 330px;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .manufacturing-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .manufacturing-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .manufacturing-overlay {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: auto;
+        bottom: 14px;
+
+        width: auto;
+        max-width: none;
+        padding: 18px;
+
+        color: #F2F0E9;
+        background: rgba(37,41,43,.88);
+        border-radius: 9px;
+    }
+
+    .manufacturing-overlay strong {
+        font-size: clamp(31px, 9vw, 42px);
+        line-height: 1.05;
+        margin: 12px 0;
+    }
+
+    .manufacturing-overlay p {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .capability-heading,
+    .machine-title {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .capability-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .capability-grid div {
+        min-width: 0;
+        padding: 14px 10px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .machine-block {
+        margin-top: 35px;
+    }
+
+    .machine-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    .machine-list div {
+        min-width: 0;
+        gap: 10px;
+        padding: 14px 0;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+
+    /* --------------------------------------------------------
+       10. PROCESS AND INDUSTRIES
+       -------------------------------------------------------- */
+
+    .process-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .process-grid div {
+        min-width: 0;
+        min-height: 105px;
+        padding: 14px;
+    }
+
+    .process-grid span {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .industry-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .industry-grid div {
+        display: flex;
+        align-items: flex-end;
+        min-width: 0;
+        min-height: 110px;
+        padding: 14px;
+        font-size: 13px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* --------------------------------------------------------
+       11. RESEARCH AND HSE
+       -------------------------------------------------------- */
+
+    .research-hse-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .research-card,
+    .hse-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 25px 21px !important;
+    }
+
+    .research-card h3,
+    .hse-card h3 {
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .research-card p,
+    .research-card li,
+    .hse-card p,
+    .hse-card li {
+        font-size: 13px !important;
+        line-height: 1.75;
+        overflow-wrap: break-word;
+    }
+
+    .research-card ul,
+    .hse-card ul {
+        padding-left: 18px;
+    }
+
+
+    /* --------------------------------------------------------
+       12. EXPERTISE
+       -------------------------------------------------------- */
+
+    .expertise-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .expertise-layout h2 {
+        font-size: clamp(40px, 10.5vw, 54px) !important;
+        line-height: 1.04;
+    }
+
+    .expertise-layout > p {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .expertise-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .expertise-list > * {
+        min-width: 0;
+        padding: 15px 0;
+        font-size: 13px;
+    }
+
+
+    /* --------------------------------------------------------
+       13. WHY CHOOSE US AND STRENGTHS
+       -------------------------------------------------------- */
+
+    .why-choose-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .why-choose-grid article {
+        min-width: 0;
+        min-height: 0;
+        padding: 23px 21px;
+    }
+
+    .why-choose-grid h3 {
+        font-size: 19px;
+        line-height: 1.3;
+    }
+
+    .why-choose-grid p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .strength-head h2 {
+        font-size: clamp(38px, 10vw, 50px);
+        line-height: 1.05;
+    }
+
+    .strength-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .strength-grid article {
+        min-width: 0;
+        min-height: 0;
+        padding: 22px;
+    }
+
+    .strength-grid h3 {
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .strength-grid p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .client-commitment-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .client-commitment-grid div {
+        min-width: 0;
+        padding: 18px;
+        font-size: 13px;
+    }
+
+
+    /* --------------------------------------------------------
+       14. FUTURE ROADMAP
+       -------------------------------------------------------- */
+
+    .future-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .future-layout h2 {
+        font-size: clamp(40px, 10.5vw, 54px) !important;
+        line-height: 1.04;
+    }
+
+    .future-list div {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 15px 0;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .future-list b {
+        flex: 0 0 25px;
+        font-size: 11px;
+    }
+
+
+    /* --------------------------------------------------------
+       15. ABOUT SECTION
+       -------------------------------------------------------- */
+
+    .about-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .about-photo {
+        width: 100%;
+        min-height: 260px;
+        height: 260px;
+        overflow: hidden;
+    }
+
+    .about-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-content {
+        width: 100%;
+        min-width: 0;
+        padding: 35px 22px !important;
+    }
+
+    .about-content h2 {
+        font-size: clamp(35px, 9.5vw, 48px);
+        line-height: 1.08;
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+
+    /* --------------------------------------------------------
+       16. CERTIFICATIONS
+       -------------------------------------------------------- */
+
+    .certification-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .certification-card {
+        width: 100%;
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .certification-card h3 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .certification-card p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+    /* --------------------------------------------------------
+       17. CONTACT INFORMATION AND WHATSAPP FORM
+       -------------------------------------------------------- */
+
+    .contact-section {
+        padding: 52px 0 !important;
+    }
+
+    .contact-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px !important;
+    }
+
+    .contact-copy {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-copy h2 {
+        font-size: clamp(40px, 10.5vw, 54px) !important;
+        line-height: 1.04;
+    }
+
+    .contact-copy > p {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .contact-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 14px;
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    .contact-details > div {
+        min-width: 0;
+        padding-top: 14px;
+    }
+
+    .contact-details > div > span {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 10px;
+        letter-spacing: .14em;
+    }
+
+    .contact-details p,
+    .contact-details a {
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* WhatsApp form */
+
+    .contact-section .enquiry-form,
+    .contact-section #enquiry-form {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+
+        gap: 12px;
+        padding: 25px 18px !important;
+
+        border-radius: 16px;
+    }
+
+    .contact-section .form-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .contact-section .form-heading h3 {
+        font-size: clamp(24px, 6.5vw, 29px) !important;
+        line-height: 1.2;
+    }
+
+    .contact-section .form-heading > span {
+        font-size: 13px !important;
+        line-height: 1.5;
+        letter-spacing: .14em;
+    }
+
+    .contact-section .form-heading p {
+        font-size: 13px;
+        line-height: 1.65;
+        margin-bottom: 8px;
+    }
+
+    .contact-section .form-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0 !important;
+        width: 100%;
+        margin: 0;
+    }
+
+    .contact-section .enquiry-form label,
+    .contact-section #enquiry-form label {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .contact-section .enquiry-form input,
+    .contact-section .enquiry-form select,
+    .contact-section .enquiry-form textarea,
+    .contact-section #enquiry-form input,
+    .contact-section #enquiry-form select,
+    .contact-section #enquiry-form textarea {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        margin-top: 7px;
+        padding: 13px 14px;
+        font-size: 16px;
+        line-height: 1.4;
+        border-radius: 8px;
+    }
+
+    .contact-section .enquiry-form textarea,
+    .contact-section #enquiry-form textarea {
+        min-height: 125px;
+        height: 125px;
+        resize: vertical;
+    }
+
+    .contact-section .enquiry-form button[type="submit"],
+    .contact-section .enquiry-form .submit-button,
+    .contact-section #enquiry-form button[type="submit"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 58px;
+        margin-top: 3px;
+        padding: 14px 17px;
+        font-size: 13px;
+    }
+
+    .contact-section .form-note,
+    .contact-section .whatsapp-form-note {
+        font-size: 11px;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+
+    /* --------------------------------------------------------
+       18. FOOTER
+       -------------------------------------------------------- */
+
+    .footer {
+        padding: 35px 0 20px;
+    }
+
+    .footer-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 18px 10px;
+        padding-bottom: 25px;
+    }
+
+    .footer-brand {
+        min-width: 0;
+        width: auto;
+    }
+
+    .footer-brand .brand-name {
+        font-size: 10px;
+    }
+
+    .footer-main > p {
+        position: static !important;
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 5px 0;
+        transform: none !important;
+        text-align: center;
+        font-size: 14px !important;
+        line-height: 1.6;
+    }
+
+    .back-top {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-left: auto;
+        font-size: 10px;
+    }
+
+    .back-top-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 18px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .footer-bottom span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-bottom span:last-child {
+        text-align: left;
+    }
+
+
+    /* --------------------------------------------------------
+       19. MOBILE ANIMATION AND SCROLL PERFORMANCE
+       -------------------------------------------------------- */
+
+    /* Avoid heavy 3D transforms during mobile scrolling */
+
+    .scroll-panel,
+    .scroll-panel.scroll-in {
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+        will-change: auto !important;
+        transition: opacity .25s ease !important;
+    }
+
+    .scroll-panel {
+        opacity: 1 !important;
+    }
+
+    .scroll-panel.scroll-in {
+        opacity: 1 !important;
+    }
+
+    .reveal,
+    .reveal.is-visible {
+        transform: none !important;
+        filter: none !important;
+        will-change: auto !important;
+        transition: opacity .25s ease !important;
+    }
+
+    .reveal {
+        opacity: 0;
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+    }
+
+    /* Prevent hover transforms from sticking on touchscreens */
+
+    .solution-card:hover,
+    .foundation-card:hover,
+    .promise-card:hover,
+    .why-choose-grid article:hover,
+    .strength-grid article:hover {
+        transform: none !important;
+    }
+
+    /* Respect device accessibility preferences */
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+
+        .reveal,
+        .reveal.is-visible {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+
+}
+
+
+/* ============================================================
+   EXTRA SMALL PHONES — 380px AND BELOW
+   ============================================================ */
+
+@media screen and (max-width: 380px) {
+
+    .container,
+    .nav-wrap {
+        width: calc(100% - 30px) !important;
+    }
+
+    .brand img {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .brand-name {
+        font-size: 9px;
+    }
+
+    .mobile-shop-link {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11.5vw, 47px) !important;
+    }
+
+    .hero-actions .button,
+    .hero-actions .button-copper,
+    .hero-actions .light-link {
+        min-height: 56px;
+        padding: 0 16px;
+    }
+
+    .contact-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .commitment-section .promise-card {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    .commitment-section .promise-card > .promise-index {
+        left: 18px;
+    }
+
+    .commitment-section .promise-card > .promise-symbol {
+        right: 16px;
+    }
+
+    .process-grid,
+    .industry-grid,
+    .capability-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
