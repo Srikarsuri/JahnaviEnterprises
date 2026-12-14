@@ -11341,3 +11341,46 @@ html {
     }
 
 }
+
+/* ==========================================
+   SMOOTH HEADER NAVIGATION
+   Desktop + Mobile
+   ========================================== */
+
+/* Smoothly scroll when any section link is clicked */
+html,
+body {
+    scroll-behavior: smooth !important;
+}
+
+/* Keep section headings visible below the sticky header */
+#home,
+#expertise,
+#solutions,
+#manufacturing,
+#industries,
+#about,
+#contact {
+    scroll-margin-top: 100px;
+}
+
+/* Mobile header is shorter */
+@media (max-width: 650px) {
+    #home,
+    #expertise,
+    #solutions,
+    #manufacturing,
+    #industries,
+    #about,
+    #contact {
+        scroll-margin-top: 82px;
+    }
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+        scroll-behavior: auto !important;
+    }
+}
