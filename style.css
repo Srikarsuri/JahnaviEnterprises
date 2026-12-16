@@ -7749,7 +7749,8 @@ textarea:focus-visible {
     transform: translateY(-2px);
 }
 
-/* Seventh card — full-width commitment */
+
+/* Seventh card — Make in India Commitment */
 
 .why-choose-section .why-choose-grid > article:nth-child(7) {
     grid-column: 1 / -1;
@@ -7759,63 +7760,63 @@ textarea:focus-visible {
     column-gap: 24px;
     min-height: 132px;
     padding: 24px 30px;
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(184,91,50,.15),
-            transparent 48%
-        ),
-        #25292B;
-    border: 1px solid rgba(184,91,50,.45);
+
+    background: #F2F0E9 !important;
+    border: 1px solid rgba(37,41,43,.18);
     border-radius: 10px;
-    box-shadow:
-        0 14px 32px rgba(37,41,43,.12),
-        inset 0 1px 0 rgba(255,255,255,.07);
+
+    box-shadow: 0 14px 32px rgba(37,41,43,.07);
 }
+
+/* Orange number tile */
 
 .why-choose-section .why-choose-grid > article:nth-child(7) > span {
     grid-column: 1;
     grid-row: 1 / span 2;
     min-width: 46px;
     height: 46px;
-    color: #F2F0E9;
+
+    color: #FFFFFF;
     background: #B85B32;
     border-color: #B85B32;
     font-size: 14px;
 }
+
+/* Heading */
 
 .why-choose-section .why-choose-grid > article:nth-child(7) h3 {
     grid-column: 2;
     grid-row: 1;
     max-width: none;
     margin: 0 0 7px;
-    color: #F2F0E9 !important;
+
+    color: #25292B !important;
     font-size: 21px;
 }
+
+/* Supporting text */
 
 .why-choose-section .why-choose-grid > article:nth-child(7) p {
     grid-column: 3;
     grid-row: 1;
     max-width: 560px;
-    color: rgba(242,240,233,.72) !important;
-    font-size: 12px;
+
+    color: #555753 !important;
+    font-size: 13.5px;
 }
 
+/* Subtle hover */
+
 .why-choose-section .why-choose-grid > article:nth-child(7):hover {
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(184,91,50,.22),
-            transparent 50%
-        ),
-        #25292B;
+    background: #EAE6DC !important;
     border-color: #B85B32;
     transform: translateY(-4px);
 }
 
 .why-choose-section .why-choose-grid > article:nth-child(7):hover h3 {
-    color: #D4774E !important;
+    color: #B85B32 !important;
 }
+
 
 /* Scroll reveal */
 
@@ -11382,5 +11383,687 @@ body {
     html,
     body {
         scroll-behavior: auto !important;
+    }
+}
+/* ==========================================
+   HERO IMAGE SLIDESHOW
+   ========================================== */
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    opacity: 0;
+    transform: scale(1.02);
+
+    transition: opacity 1.4s ease-in-out;
+    pointer-events: none;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+/* Mobile image positioning */
+
+@media (max-width: 650px) {
+    .hero-slide {
+        object-position: 64% center;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: none;
+    }
+}
+
+/*new code */
+
+
+
+/* =====================================================
+   GLOBAL SUBTEXT SIZE — INCREASE BY 1.5px
+   ===================================================== */
+
+/* Desktop and tablet */
+
+.hero-lede {
+    font-size: 16.5px !important;
+}
+
+.intro-aside {
+    font-size: 13.5px !important;
+}
+
+.section-intro {
+    font-size: 14.5px !important;
+}
+
+.solution-body p {
+    font-size: 12.5px !important;
+}
+
+.foundation-card p,
+.foundation-card li,
+.why-choose-grid p {
+    font-size: 15.5px !important;
+}
+
+.commitment-heading p,
+.promise-card p {
+    font-size: 14.5px !important;
+}
+
+.manufacturing-overlay p,
+.capability-grid div {
+    font-size: 13.5px !important;
+}
+
+.process-grid span {
+    font-size: 15.5px !important;
+}
+
+.industry-grid div {
+    font-size: 16.5px !important;
+}
+
+.research-card li,
+.hse-card li {
+    font-size: 12.5px !important;
+}
+
+.strength-grid p {
+    font-size: 12.5px !important;
+}
+
+.future-list div {
+    font-size: 15.5px !important;
+}
+
+.about-content p {
+    font-size: 13.5px !important;
+}
+
+.contact-copy > p {
+    font-size: 14.5px !important;
+}
+
+.contact-details p {
+    font-size: 12.5px !important;
+}
+
+.enquiry-form .form-heading p {
+    font-size: 14.5px !important;
+}
+
+.enquiry-form .form-note {
+    font-size: 10.5px !important;
+}
+
+
+/* Mobile — preserve the current mobile proportions */
+
+@media (max-width: 650px) {
+
+    .hero-lede {
+        font-size: 15.5px !important;
+    }
+
+    .intro-aside,
+    .section-intro {
+        font-size: 14.5px !important;
+    }
+
+    .solution-body p,
+    .foundation-card p,
+    .foundation-card li,
+    .why-choose-grid p,
+    .research-card li,
+    .hse-card li,
+    .strength-grid p {
+        font-size: 14.5px !important;
+    }
+
+    .commitment-heading p,
+    .promise-card p,
+    .about-content p,
+    .contact-copy > p,
+    .enquiry-form .form-heading p {
+        font-size: 14.5px !important;
+    }
+
+    .manufacturing-overlay p,
+    .capability-grid div,
+    .process-grid span {
+        font-size: 13.5px !important;
+    }
+
+    .industry-grid div,
+    .future-list div {
+        font-size: 14.5px !important;
+    }
+
+    .contact-details p {
+        font-size: 13.5px !important;
+    }
+
+    .enquiry-form .form-note {
+        font-size: 12.5px !important;
+    }
+}
+
+/* =====================================================
+   MAKE IN INDIA — INDIAN TRICOLOUR
+   ===================================================== */
+
+.make-in-india-mark {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+.make-in-india-mark img {
+    opacity: 0 !important;
+    mix-blend-mode: normal !important;
+}
+
+.make-in-india-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+
+    background: linear-gradient(
+        to bottom,
+        #FF9933 0%,
+        #FF9933 33.333%,
+        #FFFFFF 33.333%,
+        #FFFFFF 66.666%,
+        #138808 66.666%,
+        #138808 100%
+    );
+
+    -webkit-mask-image: url("make-in-india-white15.png");
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+
+    mask-image: url("make-in-india-white15.png");
+    mask-mode: luminance;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* =====================================================
+   COMPANY CATALOGUE — COPPER GLOW BUTTON
+   ===================================================== */
+
+.about-content .catalogue-download {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    min-height: 60px;
+    margin-top: 25px;
+    padding: 18px 25px;
+
+    background: #B85B32 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #D47A52;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .055em;
+
+    box-shadow:
+        0 0 0 4px rgba(184,91,50,.10),
+        0 8px 25px rgba(184,91,50,.20);
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.about-content .catalogue-download span {
+    color: #FFFFFF !important;
+    font-size: 22px;
+}
+
+.about-content .catalogue-download:hover {
+    background: #CC693D !important;
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 0 5px rgba(184,91,50,.15),
+        0 12px 35px rgba(184,91,50,.38);
+}
+
+/* =====================================================
+   CONTACT — SOCIAL MEDIA LINKS
+   ===================================================== */
+
+.contact-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(242,240,233,.20);
+}
+
+.social-heading {
+    flex: 0 0 100%;
+    color: #B85B32;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 3px;
+}
+
+.contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 15px;
+    border: 1px solid rgba(242,240,233,.25);
+    border-radius: 7px;
+
+    color: #F2F0E9;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.contact-social-link svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+}
+
+.contact-social-link b {
+    color: #B85B32;
+    font-size: 15px;
+}
+
+.contact-social-link:hover {
+    color: #FFFFFF;
+    background: #B85B32;
+    border-color: #B85B32;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(184,91,50,.25);
+}
+
+.contact-social-link:hover b {
+    color: #FFFFFF;
+}
+
+.contact-social-link:hover svg {
+    color: #FFFFFF;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .contact-social-links {
+        gap: 9px;
+        margin-top: 22px;
+    }
+
+    .contact-social-link {
+        flex: 1 1 auto;
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+/* HSE CARD — GARDEN PHOTO BACKGROUND */
+
+.research-hse-section .hse-card {
+    background-color: #173b25 !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(15, 42, 24, 0.55),
+            rgba(15, 42, 24, 0.25)
+        ),
+        url("./images/sustainability-garden.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* =====================================================
+   HSE CARD — IMPROVE TEXT AND ICON VISIBILITY
+   ===================================================== */
+
+/* Stronger green overlay behind the content */
+.research-hse-section .hse-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.research-hse-section .hse-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 38, 19, .78) 0%,
+            rgba(7, 38, 19, .64) 48%,
+            rgba(7, 38, 19, .30) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(7, 38, 19, .30),
+            transparent 65%
+        );
+
+    border-radius: inherit;
+}
+
+/* Brighter HSE section label */
+.research-hse-section .hse-card .research-label {
+    position: relative;
+    z-index: 3;
+    color: #FFAD79 !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+    font-weight: 800 !important;
+}
+
+.research-hse-section .hse-card .research-label::before {
+    background: #FFAD79 !important;
+    box-shadow: 0 0 10px rgba(255, 173, 121, .45);
+}
+
+/* Brighter main heading */
+.research-hse-section .hse-card h3 {
+    position: relative;
+    z-index: 3;
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+
+/* Brighter list text */
+.research-hse-section .hse-card li {
+    position: relative;
+    z-index: 2;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 7px rgba(0, 0, 0, .55);
+    border-bottom-color: rgba(255, 255, 255, .30) !important;
+}
+
+/* Bright orange circular arrows */
+.research-hse-section .hse-card li::before {
+    color: #FFD1B3 !important;
+    background: rgba(255, 145, 85, .23) !important;
+    border: 1px solid #FFAD79 !important;
+    box-shadow: 0 0 12px rgba(255, 145, 85, .22);
+    font-weight: 800 !important;
+}
+
+/* More visible hover effect */
+.research-hse-section .hse-card li:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, .13) !important;
+    border-bottom-color: #FFAD79 !important;
+}
+
+.research-hse-section .hse-card li:hover::before {
+    color: #FFFFFF !important;
+    background: #D96C3D !important;
+    border-color: #FFD1B3 !important;
+}
+
+/* Brighter HSE footer */
+.research-hse-section .hse-card .hse-footer {
+    position: relative;
+    z-index: 3;
+    color: #FFAD79 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 7px rgba(0, 0, 0, .5);
+    border-top-color: rgba(255, 255, 255, .28) !important;
+}
+
+
+/* MAKE IN INDIA LOGO — FIX TOP RIGHT POSITION */
+
+.hero {
+    position: relative;
+}
+
+.make-in-india-mark {
+    position: absolute !important;
+
+    top: 35px !important;
+    right: clamp(28px, 5vw, 90px) !important;
+    left: auto !important;
+
+    width: 145px !important;
+    max-width: 15vw !important;
+    height: auto !important;
+
+    z-index: 20 !important;
+    transform: none !important;
+
+    display: block !important;
+}
+
+.make-in-india-mark img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* MOBILE POSITION */
+
+@media (max-width: 650px) {
+    .make-in-india-mark {
+        top: 22px !important;
+        right: 20px !important;
+        left: auto !important;
+        width: 85px !important;
+        max-width: 24vw !important;
+    }
+}
+/* MAKE IN INDIA — RESTORE ORIGINAL LOGO */
+
+.make-in-india-mark {
+    position: absolute !important;
+    top: 35px !important;
+    right: clamp(28px, 5vw, 90px) !important;
+    left: auto !important;
+
+    width: 145px !important;
+    height: auto !important;
+
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+/* Remove previous tricolour overlays */
+
+.make-in-india-mark::before,
+.make-in-india-mark::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+}
+
+/* Show the original image */
+
+.make-in-india-mark img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+@media (max-width: 650px) {
+    .make-in-india-mark {
+        top: 22px !important;
+        right: 20px !important;
+        left: auto !important;
+        width: 85px !important;
+    }
+}
+
+/* ==========================================
+   SEVENTH CARD — FULL-WIDTH MAKE IN INDIA
+   ========================================== */
+
+.why-choose-section .why-choose-grid > article:nth-child(7) {
+    grid-column: 1 / -1 !important;
+
+    display: grid !important;
+    grid-template-columns:
+        65px minmax(220px, .9fr) minmax(280px, 1.1fr) 150px !important;
+
+    align-items: center;
+    column-gap: 22px;
+
+    min-height: 132px;
+    padding: 24px 30px;
+
+    background: #F2F0E9 !important;
+    border: 1px solid rgba(37,41,43,.18);
+    border-radius: 10px;
+}
+
+/* Number */
+.why-choose-section .why-choose-grid > article:nth-child(7) > span {
+    grid-column: 1;
+    grid-row: 1;
+
+    color: #FFFFFF !important;
+    background: #B85B32 !important;
+}
+
+/* Heading */
+.why-choose-section .why-choose-grid > article:nth-child(7) h3 {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 0;
+    color: #25292B !important;
+}
+
+/* Description */
+.why-choose-section .why-choose-grid > article:nth-child(7) p {
+    grid-column: 3;
+    grid-row: 1;
+
+    margin: 0;
+    color: #555753 !important;
+}
+
+/* Make in India logo */
+.make-in-india-card-logo {
+    grid-column: 4;
+    grid-row: 1;
+
+    display: block !important;
+    width: 140px;
+    max-width: 100%;
+    max-height: 80px;
+
+    object-fit: contain;
+    justify-self: end;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .why-choose-section .why-choose-grid > article:nth-child(7) {
+        grid-template-columns: 55px minmax(0, 1fr) 120px !important;
+    }
+
+    .why-choose-section .why-choose-grid > article:nth-child(7) h3 {
+        grid-column: 2;
+    }
+
+    .why-choose-section .why-choose-grid > article:nth-child(7) p {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 8px;
+    }
+
+    .make-in-india-card-logo {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        width: 115px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .why-choose-section .why-choose-grid > article:nth-child(7) {
+        grid-template-columns: 48px minmax(0, 1fr) !important;
+        padding: 22px !important;
+        row-gap: 12px;
+    }
+
+    .why-choose-section .why-choose-grid > article:nth-child(7) h3 {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .why-choose-section .why-choose-grid > article:nth-child(7) p {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .make-in-india-card-logo {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+        width: 120px;
+        max-height: 65px;
     }
 }

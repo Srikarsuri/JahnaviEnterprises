@@ -249,3 +249,75 @@ if (enquiryForm) {
     });
 
 })();
+/* ==========================================
+   AUTOMATIC HERO IMAGE SLIDESHOW
+   ========================================== */
+
+(() => {
+
+    const slides = document.querySelectorAll(".hero-slide");
+
+    if (slides.length < 2) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    let currentIndex = Array.from(slides).findIndex(
+        slide => slide.classList.contains("is-active")
+    );
+
+    if (currentIndex === -1) {
+        currentIndex = 0;
+        slides[0].classList.add("is-active");
+    }
+
+    let slideshowTimer = null;
+
+    function showNextImage() {
+
+        slides[currentIndex].classList.remove("is-active");
+
+        currentIndex = (currentIndex + 1) % slides.length;
+
+        slides[currentIndex].classList.add("is-active");
+
+    }
+
+    function startSlideshow() {
+
+        if (slideshowTimer !== null) return;
+
+        slideshowTimer = window.setInterval(
+            showNextImage,
+            3000
+        );
+
+    }
+
+    function stopSlideshow() {
+
+        if (slideshowTimer === null) return;
+
+        window.clearInterval(slideshowTimer);
+        slideshowTimer = null;
+
+    }
+
+    // Pause when the visitor switches browser tabs.
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+            stopSlideshow();
+        } else {
+            startSlideshow();
+        }
+
+    });
+
+    startSlideshow();
+
+})();
