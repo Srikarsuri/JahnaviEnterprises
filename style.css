@@ -12067,3 +12067,59 @@ body {
         max-height: 65px;
     }
 }
+
+/* ==========================================
+   RESPONSIVE HERO SLIDESHOW
+   DESKTOP + MOBILE
+   ========================================== */
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    pointer-events: none;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Mobile-specific portrait images */
+
+@media (max-width: 650px) {
+    .hero-slide img {
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: none;
+    }
+}

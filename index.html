@@ -139,17 +139,66 @@
         <section class="hero" id="home">
 
             <!-- HERO IMAGE SLIDESHOW -->
+
 <div class="hero-slideshow" aria-hidden="true">
 
-    <img class="hero-slide" src="hero-images/hero1.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero2.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero3.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero4.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero5.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero6.jpeg" alt="">
-    <img class="hero-slide" src="hero-images/hero7.jpeg" alt="">
+    <!-- SLIDE 1 -->
+    <picture class="hero-slide is-active">
+        <source
+            media="(max-width: 650px)"
+            srcset="hero-images/mobile/hero.jpeg"
+        >
+        <img src="hero-images/hero1.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 2 -->
+    <picture class="hero-slide">
+        <source
+            media="(max-width: 650px)"
+            srcset="hero-images/mobile/hero1.jpeg"
+        >
+        <img src="hero-images/hero2.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 3 -->
+    <picture class="hero-slide">
+        <source
+            media="(max-width: 650px)"
+            srcset="hero-images/mobile/hero2.jpeg"
+        >
+        <img src="hero-images/hero3.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 4 -->
+    <picture class="hero-slide">
+        <source
+            media="(max-width: 650px)"
+            srcset="hero-images/mobile/hero3.jpeg"
+        >
+        <img src="hero-images/hero4.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 5 -->
+    <picture class="hero-slide">
+        <source
+            media="(max-width: 650px)"
+            srcset="hero-images/mobile/hero4.jpeg"
+        >
+        <img src="hero-images/hero5.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 6 — DESKTOP IMAGE FALLBACK ON MOBILE -->
+    <picture class="hero-slide">
+        <img src="hero-images/hero6.jpeg" alt="">
+    </picture>
+
+    <!-- SLIDE 7 — DESKTOP IMAGE FALLBACK ON MOBILE -->
+    <picture class="hero-slide">
+        <img src="hero-images/hero7.jpeg" alt="">
+    </picture>
 
 </div>
+
 
             <div class="hero-shade"></div>
 
