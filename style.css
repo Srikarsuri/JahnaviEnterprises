@@ -12123,3 +12123,301 @@ body {
         transition: none;
     }
 }
+/* big text */
+
+
+/* =====================================================
+   ACCESSIBILITY — IMPROVED TEXT READABILITY
+   Designed for comfortable reading at 50+
+   ===================================================== */
+
+/* General supporting text */
+
+.hero-lede,
+.intro-aside,
+.section-intro,
+.commitment-heading p,
+.promise-card p,
+.about-content p,
+.contact-copy > p {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+}
+
+/* Product descriptions */
+
+.solution-body p {
+    font-size: 15.5px !important;
+    line-height: 1.8 !important;
+}
+
+/* Company information and feature cards */
+
+.foundation-card p,
+.foundation-card li,
+.why-choose-grid p,
+.strength-grid p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+}
+
+/* Manufacturing and process information */
+
+.manufacturing-overlay p,
+.capability-grid div,
+.process-grid span,
+.industry-grid div {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+}
+
+/* Research, sustainability and HSE */
+
+.research-card li,
+.hse-card li {
+    font-size: 15.5px !important;
+    line-height: 1.8 !important;
+}
+
+/* Future plans */
+
+.future-list div {
+    font-size: 16.5px !important;
+    line-height: 1.7 !important;
+}
+
+/* Contact details */
+
+.contact-details p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+}
+
+/* Navigation and buttons */
+
+.main-nav a,
+.nav-cta,
+.button,
+.submit-button,
+.contact-social-link {
+    font-size: 15px !important;
+}
+
+/* Section labels and captions */
+
+.kicker,
+.research-label,
+.social-heading,
+.intro-label,
+.promise-tag {
+    font-size: 13.5px !important;
+    letter-spacing: .12em;
+}
+
+/* Contact form */
+
+.enquiry-form label {
+    font-size: 15px !important;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+.enquiry-form .form-note {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+/* Footer text */
+
+.footer-main p,
+.footer-bottom {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+/* Mobile readability */
+
+@media (max-width: 650px) {
+
+    .hero-lede,
+    .intro-aside,
+    .section-intro,
+    .commitment-heading p,
+    .promise-card p,
+    .about-content p,
+    .contact-copy > p {
+        font-size: 16.5px !important;
+        line-height: 1.8 !important;
+    }
+
+    .solution-body p,
+    .foundation-card p,
+    .foundation-card li,
+    .why-choose-grid p,
+    .strength-grid p,
+    .research-card li,
+    .hse-card li {
+        font-size: 15.5px !important;
+        line-height: 1.8 !important;
+    }
+
+    .manufacturing-overlay p,
+    .capability-grid div,
+    .process-grid span,
+    .industry-grid div,
+    .future-list div {
+        font-size: 15.5px !important;
+        line-height: 1.8 !important;
+    }
+
+    .contact-details p {
+        font-size: 15.5px !important;
+    }
+
+    .enquiry-form label {
+        font-size: 15px !important;
+    }
+
+    .enquiry-form input,
+    .enquiry-form select,
+    .enquiry-form textarea {
+        font-size: 16px !important;
+    }
+}
+
+
+/*made in india small text size */ 
+
+/* ==========================================
+   COMPANY STATISTICS — IMPROVED READABILITY
+   ========================================== */
+
+/* Main values: 2021, ISO, 22+, INDIA */
+
+.proof-grid strong {
+    font-size: clamp(29px, 2.4vw, 34px) !important;
+    line-height: 1.2 !important;
+}
+
+/* ISO certification value */
+
+.proof-grid > div:nth-child(2) strong {
+    font-size: clamp(23px, 2vw, 28px) !important;
+}
+
+/* Supporting captions */
+
+.proof-grid > div span {
+    font-size: 15.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    opacity: 1 !important;
+    color: #555753 !important;
+}
+
+/* Small card numbers: 01, 02, 03, 04 */
+
+.proof-grid > div::before {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+}
+
+/* Give the cards enough room */
+
+.proof-grid > div {
+    min-height: 165px !important;
+    gap: 10px !important;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .proof-grid strong {
+        font-size: 28px !important;
+    }
+
+    .proof-grid > div:nth-child(2) strong {
+        font-size: 23px !important;
+    }
+
+    .proof-grid > div span {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    .proof-grid > div::before {
+        font-size: 11px !important;
+    }
+}
+/* What we stand for. small cards text size*/
+
+/* CORE VALUES — INCREASE SMALL BOX TEXT SIZE */
+
+.value-tags span {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+    padding: 10px 14px !important;
+}
+
+/* Mobile readability */
+
+@media (max-width: 650px) {
+    .value-tags span {
+        font-size: 14.5px !important;
+        padding: 10px 12px !important;
+    }
+}
+
+/*CAPABILITIES cards insid text size */
+
+/* ==========================================
+   MANUFACTURING CAPABILITIES — LARGER TEXT
+   ========================================== */
+
+/* Capability names */
+.manufacturing-section .capability-grid > div > span {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    color: #25292B !important;
+}
+
+/* Orange numbers: 01–09 */
+.manufacturing-section .capability-grid > div > b {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* Give cards enough room for larger text */
+.manufacturing-section .capability-grid > div {
+    min-height: 96px !important;
+    padding: 17px 18px !important;
+}
+
+/* Mobile readability */
+@media (max-width: 650px) {
+
+    .manufacturing-section .capability-grid > div > span {
+        font-size: 15.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    .manufacturing-section .capability-grid > div > b {
+        font-size: 14.5px !important;
+    }
+
+    .manufacturing-section .capability-grid > div {
+        min-height: 82px !important;
+        padding: 14px !important;
+    }
+}
+
+
