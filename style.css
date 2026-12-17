@@ -12420,4 +12420,77 @@ body {
     }
 }
 
+/* web works*/
+
+
+/* ==========================================
+   MEDIA AND WEBWORKS — NINTH PRODUCT CARD
+   ========================================== */
+
+.media-webworks-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 75% 25%,
+            rgba(184, 91, 50, .42),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #25292B,
+            #343638 60%,
+            #25292B
+        );
+}
+
+.media-webworks-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    gap: 10px;
+}
+
+.media-webworks-monogram {
+    color: #F2F0E9;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(65px, 8vw, 105px);
+    font-weight: 700;
+    letter-spacing: -.09em;
+    line-height: 1;
+}
+
+.media-webworks-caption {
+    color: #E9A27D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.media-webworks-services {
+    color: #555753;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: -5px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .media-webworks-monogram {
+        font-size: 72px;
+    }
+
+    .media-webworks-caption {
+        font-size: 10px;
+    }
+}
+
 
