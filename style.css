@@ -12493,4 +12493,124 @@ body {
     }
 }
 
+/* ==========================================
+   MEDIA AND WEBWORKS — IMAGE CARD
+   ========================================== */
 
+.media-webworks-visual {
+    position: relative;
+    overflow: hidden;
+    background: #25292B;
+}
+
+.media-webworks-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 205px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Keep the image label visible */
+.media-webworks-visual .solution-number {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+}
+
+/* Services description */
+.media-webworks-services {
+    color: #555753 !important;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+    margin-top: 12px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .media-webworks-image {
+        min-height: 205px;
+    }
+
+    .media-webworks-services {
+        font-size: 14.5px !important;
+        line-height: 1.8 !important;
+    }
+}
+
+/* ==========================================
+   MEDIA AND WEBWORKS — CONTENT ALIGNMENT
+   ========================================== */
+
+.solutions-section .solution-grid > .solution-card:nth-child(9) .solution-body {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px !important;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+/* Card heading */
+.solutions-section .solution-grid > .solution-card:nth-child(9) h3 {
+    margin: 0 0 16px !important;
+    width: 100%;
+}
+
+/* Main description */
+.solutions-section .solution-grid > .solution-card:nth-child(9) .solution-body > p:first-of-type {
+    margin: 0 0 16px !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    width: 100%;
+}
+
+/* List of services */
+.solutions-section .solution-grid > .solution-card:nth-child(9) .media-webworks-services {
+    margin: 0 0 22px !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    width: 100%;
+    line-height: 1.7 !important;
+}
+
+/* Enquiry link */
+.solutions-section .solution-grid > .solution-card:nth-child(9) .arrow-link {
+    margin-top: auto !important;
+    padding-top: 8px;
+    align-self: flex-start;
+}
+
+/* Mobile spacing */
+@media (max-width: 650px) {
+    .solutions-section .solution-grid > .solution-card:nth-child(9) .solution-body {
+        padding: 22px !important;
+    }
+
+    .solutions-section .solution-grid > .solution-card:nth-child(9) h3 {
+        margin-bottom: 14px !important;
+    }
+
+    .solutions-section .solution-grid > .solution-card:nth-child(9) .media-webworks-services {
+        margin-bottom: 18px !important;
+    }
+}
+
+/* MEDIA CARD — MATCH THE OTHER PRODUCT ARROWS */
+
+.media-webworks-visual + .solution-body .arrow-link .media-arrow {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 15px !important;
+    font-weight: 400;
+    line-height: 1;
+    color: #B85B32;
+    vertical-align: middle;
+    transition: transform .25s ease;
+}
+
+.media-webworks-visual + .solution-body .arrow-link:hover .media-arrow {
+    transform: translate(3px, -3px);
+}
