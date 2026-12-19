@@ -1,449 +1,498 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#F2F0E9">
+    <meta name="theme-color" content="#242829">
 
     <meta name="description"
-        content="The Jahnavi Enterprises online store is coming soon.">
+          content="Explore Jahnavi Enterprises' precision engineering, industrial fabrication, electrical panel, machine component and industrial equipment catalogue.">
 
-    <title>Shop Coming Soon | Jahnavi Enterprises</title>
+    <title>Jahnavi Industrial Store | Products & Engineering Solutions</title>
 
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
-    <style>
-        :root {
-            --paper: #F2F0E9;
-            --dark: #25292B;
-            --orange: #B85B32;
-            --muted: #777873;
-            --border: rgba(37, 41, 43, .15);
-        }
+    <!-- SHOP STYLES -->
+    <link rel="stylesheet" href="shop.css">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-            background: var(--paper);
-            color: var(--dark);
-            font-family: "DM Sans", sans-serif;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .top-line {
-            height: 5px;
-            background: var(--orange);
-        }
-
-        .header {
-            width: 100%;
-            padding: 25px 7%;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-            color: var(--dark);
-        }
-
-        .brand img {
-            width: 58px;
-            height: 58px;
-            object-fit: contain;
-        }
-
-        .brand-name {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: .15em;
-            line-height: 1.6;
-        }
-
-        .brand-name span {
-            display: block;
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        .header-label {
-            color: var(--orange);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .16em;
-        }
-
-        .main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 75px 24px;
-        }
-
-        .coming-soon {
-            width: 100%;
-            max-width: 1050px;
-            min-height: 540px;
-            padding: 70px;
-            position: relative;
-            overflow: hidden;
-
-            background: var(--dark);
-            border-radius: 18px;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-
-            box-shadow: 0 25px 65px rgba(37, 41, 43, .12);
-        }
-
-        .coming-soon::before {
-            content: "";
-            position: absolute;
-            width: 540px;
-            height: 540px;
-            border: 1px solid rgba(255, 255, 255, .07);
-            border-radius: 50%;
-            right: -170px;
-            top: -180px;
-            box-shadow:
-                0 0 0 45px rgba(255,255,255,.025),
-                0 0 0 90px rgba(255,255,255,.02);
-        }
-
-        .eyebrow {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            color: #E9A27D;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            margin-bottom: 35px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 35px;
-            height: 2px;
-            background: var(--orange);
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            align-self: flex-start;
-            padding: 10px 15px;
-            margin-bottom: 30px;
-
-            color: #E9A27D;
-            border: 1px solid rgba(233, 162, 125, .35);
-            border-radius: 4px;
-
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-
-            position: relative;
-            z-index: 1;
-        }
-
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--orange);
-            box-shadow: 0 0 12px rgba(184, 91, 50, .7);
-        }
-
-        h1 {
-            max-width: 760px;
-            color: var(--paper);
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(48px, 7vw, 82px);
-            font-weight: 600;
-            line-height: 1.03;
-            letter-spacing: -.055em;
-            position: relative;
-            z-index: 1;
-        }
-
-        h1 span {
-            display: block;
-            color: var(--orange);
-        }
-
-        .description {
-            max-width: 580px;
-            margin-top: 27px;
-            color: #C2C1BB;
-            font-size: 17px;
-            line-height: 1.8;
-            position: relative;
-            z-index: 1;
-        }
-
-        .bottom-row {
-            margin-top: 55px;
-            padding-top: 27px;
-            border-top: 1px solid rgba(255,255,255,.18);
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-
-            position: relative;
-            z-index: 1;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 35px;
-
-            padding: 17px 22px;
-            min-width: 220px;
-
-            background: var(--orange);
-            color: #FFFFFF;
-            text-decoration: none;
-
-            font-size: 14px;
-            font-weight: 700;
-            border: 1px solid var(--orange);
-
-            transition: background .25s ease, transform .25s ease;
-        }
-
-        .back-link:hover {
-            background: #A64E2A;
-            transform: translateY(-3px);
-        }
-
-        .back-link span {
-            font-size: 21px;
-        }
-
-        .coming-note {
-            color: #A8A8A1;
-            font-size: 12px;
-            letter-spacing: .06em;
-        }
-
-        .footer {
-            padding: 23px 7%;
-            border-top: 1px solid var(--border);
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 18px;
-
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .footer strong {
-            color: var(--dark);
-            font-weight: 600;
-        }
-
-        @media (max-width: 650px) {
-
-            .header {
-                padding: 17px 20px;
-            }
-
-            .brand img {
-                width: 46px;
-                height: 46px;
-            }
-
-            .brand-name {
-                font-size: 11px;
-            }
-
-            .header-label {
-                font-size: 10px;
-                letter-spacing: .1em;
-            }
-
-            .main {
-                padding: 28px 15px;
-            }
-
-            .coming-soon {
-                min-height: 610px;
-                padding: 35px 25px;
-                border-radius: 13px;
-            }
-
-            .eyebrow {
-                margin-bottom: 27px;
-                font-size: 10px;
-            }
-
-            .status {
-                margin-bottom: 25px;
-                font-size: 10px;
-            }
-
-            h1 {
-                font-size: clamp(47px, 12vw, 60px);
-            }
-
-            .description {
-                font-size: 15.5px;
-                line-height: 1.8;
-            }
-
-            .bottom-row {
-                margin-top: 42px;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .back-link {
-                width: 100%;
-            }
-
-            .footer {
-                padding: 20px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-        }
-    </style>
+    <!-- SHOP JAVASCRIPT -->
+    <script src="shop.js" defer></script>
 </head>
 
-<body>
+<body class="store-body">
 
-    <div class="top-line"></div>
+    <!-- TOP STRIP -->
+    <div class="store-topline">
+        ENGINEERING • MANUFACTURING • INDUSTRIAL SOLUTIONS
+        <span>MADE IN INDIA</span>
+    </div>
 
-    <header class="header">
 
-        <a href="https://jahnavienterprises.vercel.app/"
-           class="brand">
+    <!-- SHOP HEADER -->
+    <header class="store-header">
 
-            <img
-                src="../jahnavi-logo-transparent.png"
-                alt="Jahnavi Enterprises logo"
-            >
+        <div class="store-header-inner">
 
-            <div class="brand-name">
-                JAHNAVI
-                <span>ENTERPRISES</span>
-            </div>
+            <a href="../index.html" class="store-brand">
+                <img src="../jahnavi-logo-transparent.png"
+                     alt="Jahnavi Enterprises logo">
 
-        </a>
+                <span>
+                    JAHNAVI
+                    <b>ENTERPRISES</b>
+                </span>
+            </a>
 
-        <div class="header-label">
-            ONLINE STORE
+            <nav class="store-nav" aria-label="Shop navigation">
+                <a href="../index.html">Main website</a>
+                <a href="#catalogue" class="store-nav-active">Shop</a>
+
+                <button class="store-cart-button"
+                        id="open-cart"
+                        type="button"
+                        aria-label="Open enquiry basket"
+                        aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 8.5h18l-1.4 12H4.4L3 8.5Z"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M8 9V6a4 4 0 0 1 8 0v3"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <span>Enquiry basket</span>
+                    <b id="cart-count">0</b>
+                </button>
+            </nav>
+
         </div>
 
     </header>
 
-    <main class="main">
 
-        <section class="coming-soon">
+    <main>
 
-            <div class="eyebrow">
-                JAHNAVI ENTERPRISES
-            </div>
+        <!-- SHOP HERO -->
+        <section class="store-hero">
 
-            <div class="status">
-                <span class="status-dot"></span>
-                Coming Soon
-            </div>
+            <div class="store-hero-inner">
 
-            <h1>
-                Something
-                <span>worth waiting for.</span>
-            </h1>
+                <div class="store-hero-copy">
 
-            <p class="description">
-                We are preparing a dedicated online store for
-                our engineering products and industrial solutions.
+                    <span class="store-eyebrow">
+                        JAHNAVI ENTERPRISES / INDUSTRIAL STORE
+                    </span>
 
-                A better way to explore our products, discover
-                specifications and connect with our team is
-                coming soon.
-            </p>
+                    <h1>
+                        Engineering products.
+                        <em>Built around your requirement.</em>
+                    </h1>
 
-            <div class="bottom-row">
+                    <p>
+                        Explore our range of precision components,
+                        fabrication solutions, electrical panels and
+                        industrial equipment. Every requirement starts
+                        with the right engineering conversation.
+                    </p>
 
-                <a
-                    href="https://jahnavienterprises.vercel.app/"
-                    class="back-link"
-                >
-                    Back to main website
-                    <span>↗</span>
-                </a>
+                    <div class="store-hero-actions">
 
-                <div class="coming-note">
-                    THE JAHNAVI SHOP IS UNDER PREPARATION.
+                        <a href="#catalogue" class="store-primary-button">
+                            Explore catalogue
+                            <span>↘</span>
+                        </a>
+
+                        <a href="https://wa.me/919609609020"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="store-secondary-link">
+                            Talk to our team
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="store-hero-panel">
+
+                    <span class="store-panel-index">JE / STORE</span>
+
+                    <div class="store-panel-mark">JE</div>
+
+                    <p>
+                        Industrial solutions,
+                        <strong>engineered with precision.</strong>
+                    </p>
+
+                    <span class="store-panel-footer">
+                        HYDERABAD, INDIA
+                    </span>
+
                 </div>
 
             </div>
+
+            <div class="store-hero-bottom">
+                <span>PRECISION ENGINEERING</span>
+                <span>INDUSTRIAL FABRICATION</span>
+                <span>CUSTOM MANUFACTURING</span>
+            </div>
+
+        </section>
+
+
+        <!-- SHOP BENEFITS -->
+        <section class="store-benefits">
+
+            <div>
+                <span>01</span>
+                <strong>Made to requirement</strong>
+                <small>Product specifications tailored to your needs.</small>
+            </div>
+
+            <div>
+                <span>02</span>
+                <strong>Engineering support</strong>
+                <small>Discuss drawings, dimensions and applications.</small>
+            </div>
+
+            <div>
+                <span>03</span>
+                <strong>Direct enquiries</strong>
+                <small>Connect directly with the Jahnavi team.</small>
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT CATALOGUE -->
+        <section class="store-catalogue" id="catalogue">
+
+            <div class="store-section-heading">
+
+                <div>
+                    <span class="store-eyebrow">PRODUCT RANGE / 01</span>
+
+                    <h2>
+                        Explore the
+                        <em>catalogue.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Browse our sample product listings. Select the products
+                    you are interested in and send your requirements to our team.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH AND SORT -->
+            <div class="store-toolbar">
+
+                <label class="store-search">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"
+                                stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m16 16 5 5"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <input id="product-search"
+                           type="search"
+                           placeholder="Search products, components or equipment..."
+                           autocomplete="off">
+                </label>
+
+
+                <label class="store-sort-label">
+                    <span>Sort by</span>
+
+                    <select id="product-sort">
+                        <option value="featured">Featured</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                    </select>
+                </label>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="store-filters" id="category-filters">
+
+                <button type="button"
+                        class="store-filter active"
+                        data-category="all">
+                    All products
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Precision Engineering">
+                    Precision engineering
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Industrial Fabrication">
+                    Industrial fabrication
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Electrical Panels">
+                    Electrical panels
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Machine Components">
+                    Machine components
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Custom Parts">
+                    Custom parts
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Laser Cutting">
+                    Laser cutting
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Laundry Equipment">
+                    Laundry equipment
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="Heavy Fabrication">
+                    Heavy fabrication
+                </button>
+
+                <button type="button"
+                        class="store-filter"
+                        data-category="LPG & Automation">
+                    LPG & automation
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT COUNT -->
+            <div class="store-results-line">
+                <span id="product-count">Showing products</span>
+                <span>CATALOGUE LISTINGS</span>
+            </div>
+
+
+            <!-- PRODUCTS ARE RENDERED BY shop.js -->
+            <div class="store-product-grid" id="product-grid"></div>
+
+
+            <div class="store-no-results" id="no-results" hidden>
+                <h3>No matching products found.</h3>
+                <p>Try another search or select a different category.</p>
+            </div>
+
+        </section>
+
+
+        <!-- SPECIALIST ENQUIRY -->
+        <section class="store-specialist">
+
+            <div>
+                <span class="store-eyebrow">SPECIALIST ENGINEERING</span>
+
+                <h2>
+                    Need something
+                    <em>custom-built?</em>
+                </h2>
+
+                <p>
+                    For LPG bottling equipment, automation products,
+                    custom assemblies and specialised industrial
+                    requirements, speak directly with our engineering team.
+                </p>
+            </div>
+
+            <a href="https://wa.me/919609609020?text=Hello%20Jahnavi%20Enterprises%2C%20I%20have%20a%20specialist%20engineering%20requirement."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="store-primary-button">
+                Discuss a custom requirement
+                <span>↗</span>
+            </a>
 
         </section>
 
     </main>
 
-    <footer class="footer">
 
-        <strong>JAHNAVI ENTERPRISES</strong>
+    <!-- SHOP FOOTER -->
+    <footer class="store-footer">
 
-        <span>
-            © <span id="year"></span> Jahnavi Enterprises.
-            All rights reserved.
-        </span>
+        <div class="store-footer-main">
+
+            <a href="../index.html" class="store-brand store-footer-brand">
+
+                <img src="../jahnavi-logo-transparent.png"
+                     alt="Jahnavi Enterprises logo">
+
+                <span>
+                    JAHNAVI
+                    <b>ENTERPRISES</b>
+                </span>
+
+            </a>
+
+            <p>
+                Where engineering meets innovation.
+                Precision engineering and industrial manufacturing solutions.
+            </p>
+
+            <a href="../index.html" class="store-footer-link">
+                Visit main website ↗
+            </a>
+
+        </div>
+
+        <div class="store-footer-bottom">
+            <span>© <span id="store-year"></span> Jahnavi Enterprises</span>
+            <span>ENGINEERED WITH PRECISION</span>
+        </div>
 
     </footer>
 
-    <script>
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-    </script>
+
+    <!-- CART BACKDROP -->
+    <button class="store-cart-backdrop"
+            id="cart-backdrop"
+            type="button"
+            aria-label="Close enquiry basket"
+            hidden>
+    </button>
+
+
+    <!-- ENQUIRY BASKET DRAWER -->
+    <aside class="store-cart-drawer"
+          id="cart-drawer"
+          aria-label="Your enquiry basket"
+          aria-hidden="true"
+          hidden>
+
+        <div class="store-cart-header">
+
+            <div>
+                <span class="store-eyebrow">YOUR SELECTION</span>
+                <h2>Enquiry basket</h2>
+            </div>
+
+            <button type="button"
+                    class="store-cart-close"
+                    id="close-cart"
+                    aria-label="Close basket">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="store-cart-items" id="cart-items">
+
+            <div class="store-cart-empty">
+                <span class="store-empty-icon">＋</span>
+                <h3>Your basket is empty.</h3>
+                <p>Add products from the catalogue to start an enquiry.</p>
+            </div>
+
+        </div>
+
+
+        <form class="store-quote-form" id="quote-form">
+
+            <div class="store-cart-form-heading">
+                <span class="store-eyebrow">ENQUIRY DETAILS</span>
+                <h3>Where can we reach you?</h3>
+            </div>
+
+            <label>
+                Full name
+                <input type="text"
+                       name="customerName"
+                       placeholder="Your name"
+                       required>
+            </label>
+
+            <label>
+                Company name
+                <input type="text"
+                       name="companyName"
+                       placeholder="Company (optional)">
+            </label>
+
+            <label>
+                Phone number
+                <input type="tel"
+                       name="customerPhone"
+                       placeholder="+91"
+                       required>
+            </label>
+
+            <label>
+                Email address
+                <input type="email"
+                       name="customerEmail"
+                       placeholder="you@company.com">
+            </label>
+
+            <label>
+                Location
+                <input type="text"
+                       name="customerLocation"
+                       placeholder="City / State">
+            </label>
+
+            <label>
+                Additional requirements
+                <textarea name="customerNotes"
+                          rows="3"
+                          placeholder="Dimensions, material, quantity, drawings or other details..."></textarea>
+            </label>
+
+            <button type="submit"
+                    class="store-primary-button store-quote-submit"
+                    id="send-quote">
+                Send enquiry on WhatsApp
+                <span>↗</span>
+            </button>
+
+            <p class="store-quote-note">
+                This is a quotation request, not a payment.
+                Our team will confirm pricing and availability.
+            </p>
+
+        </form>
+
+    </aside>
 
 </body>
 </html>
